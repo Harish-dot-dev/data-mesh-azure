@@ -1,0 +1,37 @@
+{
+  "dashboard": {
+    "title": "Data Mesh SLO Dashboard",
+    "panels": [
+      {
+        "title": "Data Freshness SLO",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "data_freshness_slo_compliance",
+            "legendFormat": "Freshness SLO"
+          }
+        ]
+      },
+      {
+        "title": "Data Quality SLO",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "data_quality_slo_compliance",
+            "legendFormat": "Quality SLO"
+          }
+        ]
+      },
+      {
+        "title": "API Availability SLO",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "api_availability_slo_compliance",
+            "legendFormat": "API Availability SLO"
+          }
+        ]
+      }
+    ]
+  }
+}

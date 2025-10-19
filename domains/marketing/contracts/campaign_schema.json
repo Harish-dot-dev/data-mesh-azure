@@ -1,0 +1,367 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Campaign Data Contract",
+  "description": "Schema contract for marketing campaign data in the Marketing domain",
+  "type": "object",
+  "properties": {
+    "campaign_id": {
+      "type": "string",
+      "pattern": "^CAMP-[0-9]{6}$",
+      "description": "Unique campaign identifier",
+      "minLength": 10,
+      "maxLength": 10
+    },
+    "campaign_name": {
+      "type": "string",
+      "description": "Campaign name",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "campaign_type": {
+      "type": "string",
+      "enum": [
+        "Email",
+        "Social Media",
+        "Search",
+        "Display",
+        "Video",
+        "Content",
+        "Webinar",
+        "Event",
+        "Retargeting",
+        "Brand Awareness",
+        "Lead Generation",
+        "Sales Enablement"
+      ],
+      "description": "Type of marketing campaign"
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "Google Ads",
+        "Facebook Ads",
+        "LinkedIn Ads",
+        "Twitter Ads",
+        "Instagram Ads",
+        "YouTube Ads",
+        "Email Marketing",
+        "Content Marketing",
+        "SEO",
+        "Direct Mail",
+        "Radio",
+        "TV",
+        "Print",
+        "Outdoor",
+        "Webinar",
+        "Event",
+        "Partnership",
+        "Referral"
+      ],
+      "description": "Marketing channel"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Campaign start date and time"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Campaign end date and time"
+    },
+    "budget": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Total campaign budget in USD",
+      "multipleOf": 0.01
+    },
+    "spent_amount": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Amount spent on campaign in USD",
+      "multipleOf": 0.01
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "scheduled",
+        "active",
+        "paused",
+        "completed",
+        "cancelled"
+      ],
+      "description": "Campaign status"
+    },
+    "target_audience": {
+      "type": "string",
+      "description": "Target audience description",
+      "maxLength": 500
+    },
+    "campaign_objective": {
+      "type": "string",
+      "enum": [
+        "Brand Awareness",
+        "Lead Generation",
+        "Sales",
+        "Traffic",
+        "Engagement",
+        "Conversions",
+        "Retargeting",
+        "Customer Acquisition",
+        "Customer Retention"
+      ],
+      "description": "Primary campaign objective"
+    },
+    "target_metrics": {
+      "type": "object",
+      "properties": {
+        "impressions": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Target number of impressions"
+        },
+        "clicks": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Target number of clicks"
+        },
+        "conversions": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Target number of conversions"
+        },
+        "ctr": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Target click-through rate percentage"
+        },
+        "conversion_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Target conversion rate percentage"
+        },
+        "cpa": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Target cost per acquisition in USD"
+        },
+        "roi": {
+          "type": "number",
+          "description": "Target return on investment ratio"
+        }
+      },
+      "additionalProperties": false
+    },
+    "actual_metrics": {
+      "type": "object",
+      "properties": {
+        "impressions": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Actual number of impressions"
+        },
+        "clicks": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Actual number of clicks"
+        },
+        "conversions": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Actual number of conversions"
+        },
+        "ctr": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Actual click-through rate percentage"
+        },
+        "conversion_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Actual conversion rate percentage"
+        },
+        "cpa": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Actual cost per acquisition in USD"
+        },
+        "roi": {
+          "type": "number",
+          "description": "Actual return on investment ratio"
+        },
+        "revenue": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Revenue generated from campaign in USD"
+        }
+      },
+      "additionalProperties": false
+    },
+    "creative_elements": {
+      "type": "object",
+      "properties": {
+        "headline": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Campaign headline"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Campaign description"
+        },
+        "call_to_action": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Call to action text"
+        },
+        "landing_page_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Landing page URL"
+        },
+        "creative_urls": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "description": "Creative asset URLs"
+        }
+      },
+      "additionalProperties": false
+    },
+    "geographic_targeting": {
+      "type": "object",
+      "properties": {
+        "countries": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 2
+          },
+          "description": "Target countries (ISO 3166-1 alpha-2 codes)"
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Target regions or states"
+        },
+        "cities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Target cities"
+        }
+      },
+      "additionalProperties": false
+    },
+    "demographic_targeting": {
+      "type": "object",
+      "properties": {
+        "age_min": {
+          "type": "integer",
+          "minimum": 13,
+          "maximum": 100,
+          "description": "Minimum age"
+        },
+        "age_max": {
+          "type": "integer",
+          "minimum": 13,
+          "maximum": 100,
+          "description": "Maximum age"
+        },
+        "genders": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["male", "female", "other", "unknown"]
+          },
+          "description": "Target genders"
+        },
+        "interests": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Target interests"
+        },
+        "behaviors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Target behaviors"
+        }
+      },
+      "additionalProperties": false
+    },
+    "created_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Campaign creation timestamp"
+    },
+    "last_updated": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last update timestamp"
+    },
+    "created_by": {
+      "type": "string",
+      "description": "User who created the campaign",
+      "maxLength": 100
+    },
+    "last_updated_by": {
+      "type": "string",
+      "description": "User who last updated the campaign",
+      "maxLength": 100
+    }
+  },
+  "required": [
+    "campaign_id",
+    "campaign_name",
+    "campaign_type",
+    "channel",
+    "start_date",
+    "end_date",
+    "budget",
+    "spent_amount",
+    "status",
+    "target_audience",
+    "created_date",
+    "last_updated"
+  ],
+  "additionalProperties": false,
+  "metadata": {
+    "version": "1.0.0",
+    "domain": "marketing",
+    "data_product": "campaign_analytics",
+    "owner": "marketing-operations-team",
+    "steward": "marketing-analytics-manager",
+    "sla": {
+      "freshness": "2 hours",
+      "availability": "99.9%",
+      "quality_threshold": "98%"
+    },
+    "data_classification": "internal",
+    "retention_period": "3 years",
+    "update_frequency": "real-time",
+    "business_rules": [
+      "spent_amount cannot exceed budget",
+      "end_date must be after start_date",
+      "actual_metrics should be calculated from real data",
+      "roi should be calculated as (revenue - spent_amount) / spent_amount",
+      "ctr should be calculated as (clicks / impressions) * 100",
+      "conversion_rate should be calculated as (conversions / clicks) * 100"
+    ]
+  }
+}

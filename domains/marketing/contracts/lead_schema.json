@@ -1,0 +1,376 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Lead Data Contract",
+  "description": "Schema contract for marketing lead data in the Marketing domain",
+  "type": "object",
+  "properties": {
+    "lead_id": {
+      "type": "string",
+      "pattern": "^LEAD-[0-9]{8}$",
+      "description": "Unique lead identifier",
+      "minLength": 12,
+      "maxLength": 12
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "Lead's email address",
+      "maxLength": 100
+    },
+    "first_name": {
+      "type": "string",
+      "description": "Lead's first name",
+      "minLength": 1,
+      "maxLength": 50
+    },
+    "last_name": {
+      "type": "string",
+      "description": "Lead's last name",
+      "minLength": 1,
+      "maxLength": 50
+    },
+    "company": {
+      "type": "string",
+      "description": "Lead's company name",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "job_title": {
+      "type": "string",
+      "description": "Lead's job title",
+      "maxLength": 100
+    },
+    "industry": {
+      "type": "string",
+      "enum": [
+        "Technology",
+        "Healthcare",
+        "Finance",
+        "Manufacturing",
+        "Retail",
+        "Education",
+        "Government",
+        "Non-Profit",
+        "Real Estate",
+        "Consulting",
+        "Other"
+      ],
+      "description": "Lead's industry sector"
+    },
+    "company_size": {
+      "type": "string",
+      "enum": [
+        "startup",
+        "small",
+        "medium",
+        "large",
+        "enterprise"
+      ],
+      "description": "Lead's company size"
+    },
+    "lead_source": {
+      "type": "string",
+      "enum": [
+        "Google Ads",
+        "Facebook Ads",
+        "LinkedIn Ads",
+        "Twitter Ads",
+        "Instagram Ads",
+        "YouTube Ads",
+        "Email Marketing",
+        "Content Marketing",
+        "SEO",
+        "Direct Mail",
+        "Webinar",
+        "Event",
+        "Referral",
+        "Cold Outreach",
+        "Website",
+        "Social Media",
+        "Partnership",
+        "Trade Show",
+        "Other"
+      ],
+      "description": "Source of the lead"
+    },
+    "lead_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Lead score (0-100)",
+      "multipleOf": 0.1
+    },
+    "lead_status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "contacted",
+        "qualified",
+        "unqualified",
+        "nurturing",
+        "converted",
+        "lost",
+        "recycled"
+      ],
+      "description": "Current lead status"
+    },
+    "lead_stage": {
+      "type": "string",
+      "enum": [
+        "awareness",
+        "interest",
+        "consideration",
+        "intent",
+        "evaluation",
+        "purchase",
+        "retention"
+      ],
+      "description": "Lead's stage in the buyer's journey"
+    },
+    "phone": {
+      "type": "string",
+      "pattern": "^\\+?[1-9]\\d{1,14}$",
+      "description": "Lead's phone number in E.164 format"
+    },
+    "address": {
+      "type": "object",
+      "properties": {
+        "street": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "state": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "postal_code": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "country": {
+          "type": "string",
+          "maxLength": 50
+        }
+      },
+      "required": ["city", "country"],
+      "additionalProperties": false
+    },
+    "engagement_data": {
+      "type": "object",
+      "properties": {
+        "email_opens": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of email opens"
+        },
+        "email_clicks": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of email clicks"
+        },
+        "website_visits": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of website visits"
+        },
+        "page_views": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of page views"
+        },
+        "form_submissions": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of form submissions"
+        },
+        "content_downloads": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of content downloads"
+        },
+        "webinar_attendance": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of webinars attended"
+        },
+        "event_attendance": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of events attended"
+        },
+        "last_activity_date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Date of last engagement activity"
+        }
+      },
+      "additionalProperties": false
+    },
+    "campaign_attribution": {
+      "type": "object",
+      "properties": {
+        "campaign_id": {
+          "type": "string",
+          "pattern": "^CAMP-[0-9]{6}$",
+          "description": "Attributed campaign ID"
+        },
+        "campaign_name": {
+          "type": "string",
+          "description": "Attributed campaign name"
+        },
+        "first_touch_campaign": {
+          "type": "string",
+          "pattern": "^CAMP-[0-9]{6}$",
+          "description": "First touch campaign ID"
+        },
+        "last_touch_campaign": {
+          "type": "string",
+          "pattern": "^CAMP-[0-9]{6}$",
+          "description": "Last touch campaign ID"
+        },
+        "touchpoint_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of campaign touchpoints"
+        },
+        "attribution_weight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Attribution weight for this campaign"
+        }
+      },
+      "additionalProperties": false
+    },
+    "conversion_data": {
+      "type": "object",
+      "properties": {
+        "converted": {
+          "type": "boolean",
+          "description": "Whether lead has converted to customer"
+        },
+        "conversion_date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Date of conversion"
+        },
+        "conversion_value": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Value of conversion in USD"
+        },
+        "conversion_type": {
+          "type": "string",
+          "enum": [
+            "trial",
+            "subscription",
+            "purchase",
+            "demo",
+            "meeting",
+            "download",
+            "signup"
+          ],
+          "description": "Type of conversion"
+        },
+        "customer_id": {
+          "type": "string",
+          "pattern": "^CUST-[0-9]{6}$",
+          "description": "Customer ID if converted"
+        }
+      },
+      "additionalProperties": false
+    },
+    "preferences": {
+      "type": "object",
+      "properties": {
+        "communication_method": {
+          "type": "string",
+          "enum": ["email", "phone", "sms", "mail"]
+        },
+        "timezone": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "language": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "content_preferences": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Preferred content types"
+        }
+      },
+      "additionalProperties": false
+    },
+    "created_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Lead creation timestamp"
+    },
+    "last_updated": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last update timestamp"
+    },
+    "created_by": {
+      "type": "string",
+      "description": "User or system that created the lead",
+      "maxLength": 100
+    },
+    "assigned_to": {
+      "type": "string",
+      "description": "Sales rep assigned to the lead",
+      "maxLength": 100
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 2000,
+      "description": "Additional notes about the lead"
+    }
+  },
+  "required": [
+    "lead_id",
+    "email",
+    "first_name",
+    "last_name",
+    "company",
+    "lead_source",
+    "lead_score",
+    "lead_status",
+    "lead_stage",
+    "created_date",
+    "last_updated"
+  ],
+  "additionalProperties": false,
+  "metadata": {
+    "version": "1.0.0",
+    "domain": "marketing",
+    "data_product": "lead_analytics",
+    "owner": "marketing-operations-team",
+    "steward": "marketing-analytics-manager",
+    "sla": {
+      "freshness": "1 hour",
+      "availability": "99.9%",
+      "quality_threshold": "98%"
+    },
+    "data_classification": "confidential",
+    "retention_period": "5 years",
+    "update_frequency": "real-time",
+    "business_rules": [
+      "lead_score must be between 0 and 100",
+      "conversion_date must be after created_date if converted is true",
+      "customer_id must be provided if converted is true",
+      "touchpoint_count must be non-negative",
+      "attribution_weight must be between 0 and 1",
+      "email must be valid email format",
+      "phone must be in E.164 format if provided"
+    ]
+  }
+}

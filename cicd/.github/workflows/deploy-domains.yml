@@ -1,0 +1,53 @@
+name: Deploy Domain Pipelines
+
+on:
+  push:
+    branches: [main]
+    paths: ['domains/**']
+  pull_request:
+    branches: [main]
+    paths: ['domains/**']
+
+jobs:
+  test-domains:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        domain: [sales, marketing, operations]
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.8'
+      
+      - name: Install Dependencies
+        run: |
+          cd domains/${{ matrix.domain }}
+          pip install -r requirements.txt
+      
+      - name: Run Tests
+        run: |
+          cd domains/${{ matrix.domain }}
+          python -m pytest tests/ -v
+
+  deploy-domains:
+    needs: test-domains
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    strategy:
+      matrix:
+        domain: [sales, marketing, operations]
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Deploy Domain
+        run: |
+          cd domains/${{ matrix.domain }}
+          ./deploy.sh ${{ github.event.inputs.environment || 'dev' }}
+        env:
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}

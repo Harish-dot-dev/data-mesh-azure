@@ -1,0 +1,42 @@
+[
+  {
+    "inventory_id": "INV-00000001",
+    "product_id": "PROD-001",
+    "warehouse_id": "WH-0001",
+    "quantity_available": 1500,
+    "quantity_reserved": 200,
+    "quantity_on_order": 500,
+    "reorder_point": 300,
+    "max_stock_level": 2000,
+    "unit_cost": 25.50,
+    "status": "active",
+    "created_date": "2024-01-01T00:00:00Z",
+    "last_updated": "2024-01-15T10:30:00Z",
+    "product_details": {
+      "sku": "WIDGET-001",
+      "description": "Premium Widget",
+      "category": "Electronics",
+      "unit_of_measure": "each"
+    }
+  },
+  {
+    "inventory_id": "INV-00000002",
+    "product_id": "PROD-002",
+    "warehouse_id": "WH-0001",
+    "quantity_available": 800,
+    "quantity_reserved": 100,
+    "quantity_on_order": 200,
+    "reorder_point": 150,
+    "max_stock_level": 1000,
+    "unit_cost": 15.75,
+    "status": "active",
+    "created_date": "2024-01-01T00:00:00Z",
+    "last_updated": "2024-01-15T10:30:00Z",
+    "product_details": {
+      "sku": "GADGET-002",
+      "description": "Standard Gadget",
+      "category": "Accessories",
+      "unit_of_measure": "each"
+    }
+  }
+]

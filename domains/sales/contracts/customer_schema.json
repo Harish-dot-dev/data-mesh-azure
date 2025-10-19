@@ -1,0 +1,169 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Customer Data Contract",
+  "description": "Schema contract for customer data in the Sales domain",
+  "type": "object",
+  "properties": {
+    "customer_id": {
+      "type": "string",
+      "pattern": "^CUST-[0-9]{6}$",
+      "description": "Unique customer identifier",
+      "minLength": 10,
+      "maxLength": 10
+    },
+    "first_name": {
+      "type": "string",
+      "description": "Customer's first name",
+      "minLength": 1,
+      "maxLength": 50
+    },
+    "last_name": {
+      "type": "string",
+      "description": "Customer's last name",
+      "minLength": 1,
+      "maxLength": 50
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "Customer's email address",
+      "maxLength": 100
+    },
+    "phone": {
+      "type": "string",
+      "pattern": "^\\+?[1-9]\\d{1,14}$",
+      "description": "Customer's phone number in E.164 format"
+    },
+    "company": {
+      "type": "string",
+      "description": "Customer's company name",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "industry": {
+      "type": "string",
+      "enum": [
+        "Technology",
+        "Healthcare",
+        "Finance",
+        "Manufacturing",
+        "Retail",
+        "Education",
+        "Government",
+        "Non-Profit",
+        "Other"
+      ],
+      "description": "Customer's industry sector"
+    },
+    "customer_segment": {
+      "type": "string",
+      "enum": [
+        "Enterprise",
+        "Mid-Market",
+        "SMB",
+        "Startup",
+        "Individual"
+      ],
+      "description": "Customer segment classification"
+    },
+    "lifetime_value": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Customer's lifetime value in USD",
+      "multipleOf": 0.01
+    },
+    "created_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Customer record creation timestamp"
+    },
+    "last_updated": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last update timestamp"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive",
+        "prospect",
+        "churned",
+        "suspended"
+      ],
+      "description": "Customer status"
+    },
+    "address": {
+      "type": "object",
+      "properties": {
+        "street": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "state": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "postal_code": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "country": {
+          "type": "string",
+          "maxLength": 50
+        }
+      },
+      "required": ["city", "country"],
+      "additionalProperties": false
+    },
+    "preferences": {
+      "type": "object",
+      "properties": {
+        "communication_method": {
+          "type": "string",
+          "enum": ["email", "phone", "sms", "mail"]
+        },
+        "timezone": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "language": {
+          "type": "string",
+          "maxLength": 10
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "customer_id",
+    "first_name",
+    "last_name",
+    "email",
+    "company",
+    "customer_segment",
+    "created_date",
+    "last_updated",
+    "status"
+  ],
+  "additionalProperties": false,
+  "metadata": {
+    "version": "1.0.0",
+    "domain": "sales",
+    "data_product": "customer_360",
+    "owner": "sales-operations-team",
+    "steward": "sales-analytics-manager",
+    "sla": {
+      "freshness": "4 hours",
+      "availability": "99.9%",
+      "quality_threshold": "99%"
+    },
+    "data_classification": "confidential",
+    "retention_period": "7 years",
+    "update_frequency": "real-time"
+  }
+}

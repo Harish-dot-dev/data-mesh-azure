@@ -1,0 +1,338 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Inventory Data Contract",
+  "description": "Schema contract for inventory data in the Operations domain",
+  "type": "object",
+  "properties": {
+    "inventory_id": {
+      "type": "string",
+      "pattern": "^INV-[0-9]{8}$",
+      "description": "Unique inventory record identifier",
+      "minLength": 12,
+      "maxLength": 12
+    },
+    "product_id": {
+      "type": "string",
+      "pattern": "^PROD-[0-9]{6}$",
+      "description": "Product identifier",
+      "minLength": 10,
+      "maxLength": 10
+    },
+    "warehouse_id": {
+      "type": "string",
+      "pattern": "^WH-[0-9]{4}$",
+      "description": "Warehouse identifier",
+      "minLength": 7,
+      "maxLength": 7
+    },
+    "quantity_available": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Available quantity in stock"
+    },
+    "quantity_reserved": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Reserved quantity for orders"
+    },
+    "quantity_on_order": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Quantity on order from suppliers"
+    },
+    "quantity_allocated": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Allocated quantity for production"
+    },
+    "quantity_damaged": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Damaged or defective quantity"
+    },
+    "quantity_quarantined": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Quarantined quantity for quality control"
+    },
+    "reorder_point": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Minimum stock level to trigger reorder"
+    },
+    "max_stock_level": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Maximum stock level capacity"
+    },
+    "safety_stock": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Safety stock buffer quantity"
+    },
+    "unit_cost": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Unit cost in USD",
+      "multipleOf": 0.01
+    },
+    "total_value": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Total inventory value in USD",
+      "multipleOf": 0.01
+    },
+    "last_received_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Date of last stock receipt"
+    },
+    "last_issued_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Date of last stock issue"
+    },
+    "last_counted_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Date of last physical count"
+    },
+    "next_count_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Scheduled date for next physical count"
+    },
+    "location": {
+      "type": "object",
+      "properties": {
+        "zone": {
+          "type": "string",
+          "description": "Warehouse zone",
+          "maxLength": 20
+        },
+        "aisle": {
+          "type": "string",
+          "description": "Aisle number",
+          "maxLength": 10
+        },
+        "rack": {
+          "type": "string",
+          "description": "Rack number",
+          "maxLength": 10
+        },
+        "shelf": {
+          "type": "string",
+          "description": "Shelf number",
+          "maxLength": 10
+        },
+        "bin": {
+          "type": "string",
+          "description": "Bin number",
+          "maxLength": 10
+        }
+      },
+      "required": ["zone"],
+      "additionalProperties": false
+    },
+    "product_details": {
+      "type": "object",
+      "properties": {
+        "sku": {
+          "type": "string",
+          "description": "Stock Keeping Unit",
+          "maxLength": 50
+        },
+        "description": {
+          "type": "string",
+          "description": "Product description",
+          "maxLength": 200
+        },
+        "category": {
+          "type": "string",
+          "description": "Product category",
+          "maxLength": 50
+        },
+        "brand": {
+          "type": "string",
+          "description": "Product brand",
+          "maxLength": 50
+        },
+        "unit_of_measure": {
+          "type": "string",
+          "enum": [
+            "each",
+            "box",
+            "case",
+            "pallet",
+            "kg",
+            "lb",
+            "liter",
+            "gallon",
+            "meter",
+            "foot"
+          ],
+          "description": "Unit of measure"
+        },
+        "weight": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Weight per unit in kg"
+        },
+        "dimensions": {
+          "type": "object",
+          "properties": {
+            "length": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Length in cm"
+            },
+            "width": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Width in cm"
+            },
+            "height": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Height in cm"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": ["sku", "description", "unit_of_measure"],
+      "additionalProperties": false
+    },
+    "supplier_info": {
+      "type": "object",
+      "properties": {
+        "supplier_id": {
+          "type": "string",
+          "pattern": "^SUPP-[0-9]{6}$",
+          "description": "Supplier identifier"
+        },
+        "supplier_name": {
+          "type": "string",
+          "description": "Supplier name",
+          "maxLength": 100
+        },
+        "lead_time_days": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Supplier lead time in days"
+        },
+        "minimum_order_quantity": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Minimum order quantity"
+        },
+        "supplier_cost": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Supplier unit cost in USD",
+          "multipleOf": 0.01
+        }
+      },
+      "required": ["supplier_id", "supplier_name"],
+      "additionalProperties": false
+    },
+    "quality_info": {
+      "type": "object",
+      "properties": {
+        "quality_grade": {
+          "type": "string",
+          "enum": ["A", "B", "C", "D", "F"],
+          "description": "Quality grade"
+        },
+        "expiry_date": {
+          "type": "string",
+          "format": "date",
+          "description": "Product expiry date"
+        },
+        "batch_number": {
+          "type": "string",
+          "description": "Manufacturing batch number",
+          "maxLength": 50
+        },
+        "lot_number": {
+          "type": "string",
+          "description": "Lot number",
+          "maxLength": 50
+        },
+        "quality_notes": {
+          "type": "string",
+          "description": "Quality control notes",
+          "maxLength": 500
+        }
+      },
+      "additionalProperties": false
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive",
+        "discontinued",
+        "quarantined",
+        "recalled"
+      ],
+      "description": "Inventory status"
+    },
+    "created_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Record creation timestamp"
+    },
+    "last_updated": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last update timestamp"
+    },
+    "last_updated_by": {
+      "type": "string",
+      "description": "User who last updated the record",
+      "maxLength": 100
+    }
+  },
+  "required": [
+    "inventory_id",
+    "product_id",
+    "warehouse_id",
+    "quantity_available",
+    "quantity_reserved",
+    "quantity_on_order",
+    "reorder_point",
+    "max_stock_level",
+    "unit_cost",
+    "status",
+    "created_date",
+    "last_updated"
+  ],
+  "additionalProperties": false,
+  "metadata": {
+    "version": "1.0.0",
+    "domain": "operations",
+    "data_product": "inventory_optimization",
+    "owner": "operations-management-team",
+    "steward": "operations-analytics-manager",
+    "sla": {
+      "freshness": "1 minute",
+      "availability": "99.95%",
+      "quality_threshold": "99%"
+    },
+    "data_classification": "internal",
+    "retention_period": "7 years",
+    "update_frequency": "real-time",
+    "business_rules": [
+      "quantity_available must be >= 0",
+      "quantity_reserved cannot exceed quantity_available",
+      "reorder_point must be <= max_stock_level",
+      "total_value must equal quantity_available * unit_cost",
+      "last_issued_date must be <= last_updated",
+      "last_received_date must be <= last_updated",
+      "expiry_date must be in the future if provided",
+      "lead_time_days must be >= 0"
+    ]
+  }
+}
+
